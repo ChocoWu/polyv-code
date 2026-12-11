@@ -1,0 +1,48 @@
+{
+  "backbone": "models/initialized",
+  "stage": "stage1_2",
+  "device": "cuda",
+  "bf16": true,
+  "seed": 42,
+  "model": {
+    "moe_layers": [],
+    "num_experts": 4,
+    "top_k": 2,
+    "synergy_token_id": -1,
+    "num_synergy_tokens": 8,
+    "video_dim": 0,
+    "geometry_dim": 0
+  },
+  "initial_checkpoint": "outputs/stage1_1/epoch-1.pt",
+  "output": "outputs/stage1_2_image",
+  "learning_rate": 2e-06,
+  "weight_decay": 0.05,
+  "warmup_ratio": 0.03,
+  "scheduler": "cosine",
+  "epochs": 1,
+  "global_batch": 8,
+  "max_grad_norm": 1.0,
+  "router_only_steps": 0,
+  "balance_weight": 0.01,
+  "ce_weight": 1.0,
+  "gradient_checkpointing": true,
+  "trainable_ffn_layers": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24
+  ],
+  "data": {
+    "manifests": [
+      "data/manifests/s1_2_image.jsonl"
+    ],
+    "cache_dir": "data/cache/media",
+    "num_workers": 6,
+    "max_tokens": 16384
+  },
+  "_notes": "Data: build manifests with scripts/build_all_manifests.sh. Counts per manifest and the 45K split across Stage 1-2 branches are implementation choices (not given in the paper); epochs, accumulation, balance/CE weights and router-only steps are not paper settings.",
+  "snapshot_every_steps": 100
+}

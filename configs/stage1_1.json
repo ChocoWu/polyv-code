@@ -1,0 +1,52 @@
+{
+  "backbone": "models/initialized",
+  "stage": "stage1_1",
+  "device": "cuda",
+  "bf16": true,
+  "seed": 42,
+  "model": {
+    "moe_layers": [],
+    "num_experts": 4,
+    "top_k": 2,
+    "synergy_token_id": -1,
+    "num_synergy_tokens": 8,
+    "video_dim": 0,
+    "geometry_dim": 0
+  },
+  "initial_checkpoint": null,
+  "output": "outputs/stage1_1",
+  "learning_rate": 2e-05,
+  "weight_decay": 0.05,
+  "warmup_ratio": 0.03,
+  "scheduler": "cosine",
+  "epochs": 1,
+  "global_batch": 8,
+  "max_grad_norm": 1.0,
+  "router_only_steps": 0,
+  "balance_weight": 0.01,
+  "ce_weight": 1.0,
+  "gradient_checkpointing": true,
+  "data": {
+    "manifests": [
+      "data/manifests/s1_1_3d.jsonl"
+    ],
+    "cache_dir": "data/cache/media",
+    "num_workers": 6,
+    "max_tokens": 16384,
+    "scenes": {
+      "scannet": {
+        "layout": "embodiedscan_infos",
+        "infos": "data/scene_infos",
+        "root": "data/datasets/scannet"
+      },
+      "3rscan": {
+        "layout": "embodiedscan_infos",
+        "infos": "data/scene_infos",
+        "root": "data/datasets/3RScan",
+        "rotate": "cw"
+      }
+    }
+  },
+  "_notes": "Data: build manifests with scripts/build_all_manifests.sh. Counts per manifest and the 45K split across Stage 1-2 branches are implementation choices (not given in the paper); epochs, accumulation, balance/CE weights and router-only steps are not paper settings.",
+  "snapshot_every_steps": 100
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyv"
+version = "0.1.0"
+description = "Independent implementation of PolyV on Qwen2.5-VL"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6", "numpy>=1.24"]
+
+[project.urls]
+Repository = "https://github.com/ChocoWu/polyv-code"
+Homepage = "https://sqwu.top/PolyV/"
+
+[project.optional-dependencies]
+train = ["transformers==4.57.1", "accelerate>=1.2,<2", "pillow>=10", "qwen-vl-utils>=0.0.8,<0.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

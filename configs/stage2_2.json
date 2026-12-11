@@ -1,0 +1,63 @@
+{
+  "backbone": "models/initialized",
+  "stage": "stage2_2",
+  "device": "cuda",
+  "bf16": true,
+  "seed": 42,
+  "model": {
+    "moe_layers": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "num_experts": 4,
+    "top_k": 2,
+    "synergy_token_id": 151665,
+    "num_synergy_tokens": 8,
+    "video_dim": 1024,
+    "geometry_dim": 2048
+  },
+  "initial_checkpoint": "outputs/stage2_1/epoch-1.pt",
+  "output": "outputs/stage2_2",
+  "learning_rate": 1e-05,
+  "weight_decay": 0.1,
+  "warmup_ratio": 0.05,
+  "scheduler": "constant",
+  "epochs": 1,
+  "global_batch": 32,
+  "max_grad_norm": 1.0,
+  "router_only_steps": 0,
+  "balance_weight": 0.01,
+  "ce_weight": 1.0,
+  "gradient_checkpointing": true,
+  "data": {
+    "manifests": [
+      "data/manifests/s2_2_csqa.jsonl",
+      "data/manifests/s2_2_665k.jsonl",
+      "data/manifests/s2_2_video.jsonl",
+      "data/manifests/s2_2_3d.jsonl"
+    ],
+    "cache_dir": "data/cache/media",
+    "num_workers": 6,
+    "max_tokens": 16384,
+    "scenes": {
+      "scannet": {
+        "layout": "embodiedscan_infos",
+        "infos": "data/scene_infos",
+        "root": "data/datasets/scannet"
+      },
+      "3rscan": {
+        "layout": "embodiedscan_infos",
+        "infos": "data/scene_infos",
+        "root": "data/datasets/3RScan",
+        "rotate": "cw"
+      }
+    }
+  },
+  "_notes": "Data: build manifests with scripts/build_all_manifests.sh. Counts per manifest and the 45K split across Stage 1-2 branches are implementation choices (not given in the paper); epochs, accumulation, balance/CE weights and router-only steps are not paper settings. s2_2_csqa.jsonl is a placeholder until CSQA exists; remove it from manifests to train without it. Model dims equal Stage 2-1 so its checkpoint loads; the alignment heads stay frozen and unused here.",
+  "snapshot_every_steps": 100
+}

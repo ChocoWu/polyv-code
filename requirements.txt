@@ -1,0 +1,9 @@
+# Install the CUDA torch/torchvision pair first (see README: torch 2.6.0 + torchvision 0.21.0, CUDA 12.4 wheels).
+transformers==4.57.1
+accelerate==1.10.1
+numpy==1.26.4
+pillow==11.3.0
+qwen-vl-utils==0.0.14
+# 14.4.0 has only a source archive on PyPI; require a wheel to avoid FFmpeg builds.
+--only-binary=av
+av==14.2.0

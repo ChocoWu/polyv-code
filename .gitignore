@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+.DS_Store
+# Large or local artifacts
+/models/
+/data/
+/outputs/
+/logs/
+*.pt
+*.safetensors

@@ -1,0 +1,63 @@
+{
+  "backbone": "models/initialized",
+  "stage": "stage2_1",
+  "device": "cuda",
+  "bf16": true,
+  "seed": 42,
+  "model": {
+    "moe_layers": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "num_experts": 4,
+    "top_k": 2,
+    "synergy_token_id": 151665,
+    "num_synergy_tokens": 8,
+    "video_dim": 1024,
+    "geometry_dim": 2048
+  },
+  "initial_checkpoint": "outputs/assembled.pt",
+  "output": "outputs/stage2_1",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.05,
+  "warmup_ratio": 0.05,
+  "scheduler": "cosine",
+  "epochs": 1,
+  "global_batch": 32,
+  "max_grad_norm": 1.0,
+  "router_only_steps": 50,
+  "balance_weight": 0.01,
+  "ce_weight": 1.0,
+  "gradient_checkpointing": true,
+  "data": {
+    "manifests": [
+      "data/manifests/s2_1_sharegpt4video.jsonl",
+      "data/manifests/s2_1_scan2cap.jsonl",
+      "data/manifests/s2_1_3rscan.jsonl"
+    ],
+    "cache_dir": "data/cache/media",
+    "num_workers": 6,
+    "max_tokens": 16384,
+    "scenes": {
+      "scannet": {
+        "layout": "embodiedscan_infos",
+        "infos": "data/scene_infos",
+        "root": "data/datasets/scannet"
+      },
+      "3rscan": {
+        "layout": "embodiedscan_infos",
+        "infos": "data/scene_infos",
+        "root": "data/datasets/3RScan",
+        "rotate": "cw"
+      }
+    },
+    "teacher_cache": "data/cache/teachers"
+  },
+  "_notes": "Data: build manifests with scripts/build_all_manifests.sh. Counts per manifest and the 45K split across Stage 1-2 branches are implementation choices (not given in the paper); epochs, accumulation, balance/CE weights and router-only steps are not paper settings. Teacher dims: V-JEPA 2 ViT-L (facebook/vjepa2-vitl-fpc64-256) 1024, VGGT-1B 2048; features from scripts/extract_teachers.py (pooled final-layer tokens, z-scored with stats.pt); implementation choices (not given in the paper).",
+  "snapshot_every_steps": 100
+}
