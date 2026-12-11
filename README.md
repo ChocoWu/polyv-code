@@ -3,8 +3,8 @@
 <p><b>CVPR 2026</b></p>
 
 <p>
-  <a href="https://sqwu.top/PolyV/"><img src="https://img.shields.io/badge/Homepage-Project%20Page-blue" alt="Project Page"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Paper-arXiv2603.03564-b31b1b" alt="Paper"></a>
+  <a href="https://vitron-llm.github.io/PolyV/"><img src="https://img.shields.io/badge/Homepage-Project%20Page-blue" alt="Project Page"></a>
+  <a href="https://arxiv.org/abs/2603.03564"><img src="https://img.shields.io/badge/arXiv-2603.03564-b31b1b" alt="arXiv"></a>
   <a href="https://cvpr.thecvf.com/"><img src="https://img.shields.io/badge/CVPR-2026-6f42c1" alt="CVPR 2026"></a>
 </p>
 </div>
